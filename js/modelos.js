@@ -76,7 +76,7 @@ window.MODELOS = {
     fotoDepoimento: "ens_4",
     fotoFinal: "ens_7",
     subtitulo: "Ensaios fotográficos",
-    galeria: ["ens_1", "ens_5", "ens_3", "ens_7", "ens_2", "ens_6", "ens_4"],
+    galeria: ["ens_1", "ens_8", "ens_5", "ens_3", "ens_9", "ens_7", "ens_2", "ens_6", "ens_4"],
     fotosPacotes: ["ens_4", "ens_5", "ens_7"],
     nota: "Todos os pacotes podem ser parcelados sem juros. Vamos marcar um horário para combinar o estilo, o local e as roupas do seu ensaio?",
     pacotes: [
