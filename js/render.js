@@ -216,7 +216,7 @@
 
       (T.depoimento === false ? "" : (temVideos && MI.depoimentos && MI.depoimentos.length) ?
         '<section class="testi testi-v" data-vid><div class="wrap"><div class="sec-head"><h2 class="script">Depoimento' + (MI.depoimentos.length > 1 ? "s" : "") + '</h2><p>Quem viveu esse dia com a gente conta como foi.</p></div><div class="dep-grid n' + Math.min(MI.depoimentos.length, 3) + '">' +
-        MI.depoimentos.map(function (k) { return '<video src="videos/' + esc(k) + '.mp4" poster="videos/' + esc(k) + '.jpg" controls playsinline preload="none"></video>'; }).join("") +
+        MI.depoimentos.map(function (k) { if (/^yt:/.test(k)) return '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(k.slice(3)) + '?rel=0&playsinline=1" title="Depoimento" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return '<video src="videos/' + esc(k) + '.mp4" poster="videos/' + esc(k) + '.jpg" controls playsinline preload="none"></video>'; }).join("") +
         "</div></div></section>" :
       '<section class="testi"><figure><img src="' + img(T.fotoDepoimento || "couple") + '" alt=""></figure><div class="txt"><h2 class="script">Depoimento</h2><blockquote>' +
       "<p>Agradeço pelo seu trabalho e da equipe que se dedicou a noite toda pra tá ali registrando os momentos. Obrigada por fazer parte do meu sonho.</p>" +
