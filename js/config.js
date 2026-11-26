@@ -11,6 +11,7 @@ window.CONFIG = {
   WHATSAPP: "19992460216",
 
   INSTAGRAM: "duraesfotografiax",
+  YOUTUBE: "https://www.youtube.com/@DuraesFotografia",
   FACEBOOK: "duraesfotografiax",
   PORTFOLIO: "https://duraesfotografias.my.canva.site/",
 

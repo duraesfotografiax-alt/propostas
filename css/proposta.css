@@ -197,3 +197,8 @@ a{color:inherit}
 .hero .hero-txt{margin:6px 0 0;max-width:34ch;font-size:1.05rem;opacity:.92}
 .cta.cta-mini .wrap{padding:72px 0 56px}
 .cta.cta-mini .logo{margin-top:20px}
+
+.redes-sec{padding:60px 0;text-align:center}
+.redes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:620px;margin:22px auto 0}
+.rede{display:grid;gap:4px;justify-items:center;padding:24px 18px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit}
+.rede svg{width:32px;height:32px;color:var(--gold)}.rede b{font-weight:600}.rede span{opacity:.7;font-size:.88rem}

@@ -148,6 +148,10 @@
         (m.nome ? "<b>" + esc(m.nome) + "</b>" : "") + (m.funcao ? "<span>" + esc(m.funcao) + "</span>" : "") + "</div>";
     }).join("");
 
+    var YT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8ZM9.8 15.2V8.8l5.7 3.2-5.7 3.2Z"/></svg>';
+    function redesHtml() { return '<section class="redes-sec"><div class="wrap"><h2 class="script">Nossas redes</h2><div class="redes">' +
+      '<a class="rede" href="https://www.instagram.com/' + esc(C.INSTAGRAM) + '" target="_blank" rel="noopener">' + ICON.ig + '<b>Instagram</b><span>@' + esc(C.INSTAGRAM) + '</span></a>' +
+      (C.YOUTUBE ? '<a class="rede" href="' + esc(C.YOUTUBE) + '" target="_blank" rel="noopener">' + YT + '<b>YouTube</b><span>Vídeos e eventos</span></a>' : '') + '</div></div></section>'; }
     var P = d.parceira || {}, pig = String(P.instagram || "").replace(/^@/, "").trim();
     var CE = window.CERIMONIALISTA;
     var MI = window.MIDIA || {}, temVideos = (MI.modelos || []).indexOf(d.modelo) > -1;
@@ -219,6 +223,7 @@
       "<p>Vocês foram incríveis. Muito obrigada por tudo! Deus abençoe sempre o trabalho de vocês, e que venham muitos e muitos trabalhos na carreira de vocês. Sucesso sempre, porque vocês merecem!</p>" +
       "</blockquote><cite>" + esc(T.autorDepoimento || "Noiva atendida pela Durães Fotografia") + "</cite></div></section>") +
 
+      redesHtml() +
       '<section class="cta"><img src="' + img(T.fotoFinal || "party") + '" alt=""><div class="wrap"><h2 class="script">Pronto para eternizar o seu grande dia?</h2>' +
       "<p>Vamos marcar uma conversa para alinhar cada detalhe e tirar todas as dúvidas.</p>" +
       '<div class="btns"><a class="btn solid" href="' + esc(waLink(ctaMsg)) + '" target="_blank" rel="noopener">' + (hasWa ? ICON.wa + "Falar no WhatsApp" : ICON.ig + "Falar no Instagram") + "</a></div>" +
