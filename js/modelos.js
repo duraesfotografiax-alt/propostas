@@ -67,6 +67,30 @@ window.MODELOS = {
     ]
   },
 
+  ensaio: {
+    nome: "Ensaios fotográficos",
+    frase: "Família, casal, gestante ou perfil profissional: um ensaio feito com leveza para guardar quem você ama e quem você é.",
+    hero: "ens_1",
+    fotoFrase: "ens_2",
+    fotoEquipe: "ens_3",
+    fotoDepoimento: "ens_4",
+    fotoFinal: "ens_7",
+    subtitulo: "Ensaios fotográficos",
+    galeria: ["ens_1", "ens_5", "ens_3", "ens_7", "ens_2", "ens_6", "ens_4"],
+    fotosPacotes: ["ens_4", "ens_5", "ens_7"],
+    nota: "Todos os pacotes podem ser parcelados sem juros. Vamos marcar um horário para combinar o estilo, o local e as roupas do seu ensaio?",
+    pacotes: [
+      { nome: "Ensaio Essencial", sub: "Eternizando momentos",
+        itens: ["Ensaio em estúdio ou ao ar livre", "Sessão de até 1 hora", "Fotos tratadas entregues em suporte digital"],
+        inclusos: ["1 fotógrafo", "Orientação de poses e roupas", "Fotos com edição e tratamento premium", "Todas as fotos por link, com download em alta resolução"],
+        valor: "", parcelas: "Até 3x sem juros", destaque: false },
+      { nome: "Ensaio Premium", sub: "Eternizando momentos",
+        itens: ["Ensaio em estúdio ou ao ar livre", "Sessão de até 2 horas, com troca de looks", "Fotos tratadas entregues em suporte digital"],
+        inclusos: ["1 fotógrafo", "Orientação de poses e roupas", "Fotos com edição e tratamento premium", "Todas as fotos por link, com download em alta resolução"],
+        valor: "", parcelas: "Até 3x sem juros", destaque: true }
+    ]
+  },
+
   quinze: {
     nome: "15 anos",
     frase: "Vamos eternizar a magia e a alegria de um dos momentos mais inesquecíveis da sua vida, criando memórias que durarão para sempre.",
