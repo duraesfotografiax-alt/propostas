@@ -70,7 +70,7 @@ window.MODELOS = {
   ensaio: {
     nome: "Ensaios fotográficos",
     frase: "Família, casal, gestante ou perfil profissional: um ensaio feito com leveza para guardar quem você ama e quem você é.",
-    hero: "ens_1",
+    hero: "ens_5",
     fotoFrase: "ens_2",
     fotoEquipe: "ens_3",
     fotoDepoimento: "ens_4",
