@@ -30,13 +30,15 @@ window.MONTE = {
       { nome: "Ensaio Pré-Wedding", valor: null },
       { nome: "Filmagem Teaser (até 1min30)", valor: null },
       { nome: "Filmagem Standard (até 10 minutos)", valor: null },
-      { nome: "Filmagem Premium (até 30 minutos)", valor: null }
+      { nome: "Filmagem Premium (até 30 minutos)", valor: null },
+      { nome: "Vídeo Trend", valor: null }
     ],
     civil: [
       { nome: "Fotografia do Cartório", valor: null },
       { nome: "Ensaio Após a Cerimônia", valor: null },
       { nome: "Fotografia da Comemoração", valor: null },
-      { nome: "Filmagem Teaser (até 1min30)", valor: null }
+      { nome: "Filmagem Teaser (até 1min30)", valor: null },
+      { nome: "Vídeo Trend", valor: null }
     ],
     ensaio: [
       { nome: "Ensaio Fotográfico", valor: null },
