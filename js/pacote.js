@@ -23,44 +23,44 @@ window.MONTE = {
 
   servicos: {
     casamento: [
-      { nome: "Fotografia da cerimônia", valor: null },
-      { nome: "Fotografia da festa", valor: null },
-      { nome: "Making of da noiva", valor: null },
-      { nome: "Making of do noivo", valor: null },
-      { nome: "Ensaio pré-wedding", valor: null },
-      { nome: "Filmagem teaser (até 1min30)", valor: null },
-      { nome: "Filmagem standard (até 10 minutos)", valor: null },
-      { nome: "Filmagem premium (até 30 minutos)", valor: null }
+      { nome: "Fotografia da Cerimônia", valor: null },
+      { nome: "Fotografia da Festa", valor: null },
+      { nome: "Making Of da Noiva", valor: null },
+      { nome: "Making Of do Noivo", valor: null },
+      { nome: "Ensaio Pré-Wedding", valor: null },
+      { nome: "Filmagem Teaser (até 1min30)", valor: null },
+      { nome: "Filmagem Standard (até 10 minutos)", valor: null },
+      { nome: "Filmagem Premium (até 30 minutos)", valor: null }
     ],
     civil: [
-      { nome: "Fotografia do cartório", valor: null },
-      { nome: "Ensaio após a cerimônia", valor: null },
-      { nome: "Fotografia da comemoração", valor: null },
-      { nome: "Filmagem teaser (até 1min30)", valor: null }
+      { nome: "Fotografia do Cartório", valor: null },
+      { nome: "Ensaio Após a Cerimônia", valor: null },
+      { nome: "Fotografia da Comemoração", valor: null },
+      { nome: "Filmagem Teaser (até 1min30)", valor: null }
     ],
     ensaio: [
-      { nome: "Ensaio fotográfico", valor: null },
-      { nome: "Filmagem teaser (até 1min30)", valor: null }
+      { nome: "Ensaio Fotográfico", valor: null },
+      { nome: "Filmagem Teaser (até 1min30)", valor: null }
     ],
     quinze: [
-      { nome: "Fotografia da festa", valor: null },
-      { nome: "Fotografia do pré-15 (ensaio)", valor: null },
-      { nome: "Making of da debutante", valor: null },
-      { nome: "Filmagem teaser (até 1min30)", valor: null },
-      { nome: "Filmagem standard (até 10 minutos)", valor: null },
-      { nome: "Filmagem premium (até 30 minutos)", valor: null }
+      { nome: "Fotografia da Festa", valor: null },
+      { nome: "Fotografia do Pré-15 (Ensaio)", valor: null },
+      { nome: "Making Of da Debutante", valor: null },
+      { nome: "Filmagem Teaser (até 1min30)", valor: null },
+      { nome: "Filmagem Standard (até 10 minutos)", valor: null },
+      { nome: "Filmagem Premium (até 30 minutos)", valor: null }
     ],
     infantil: [
-      { nome: "Fotografia da festa", valor: null },
-      { nome: "Ensaio pré-aniversário", valor: null },
-      { nome: "Filmagem teaser (até 1min30)", valor: null },
-      { nome: "Filmagem standard (até 10 minutos)", valor: null }
+      { nome: "Fotografia da Festa", valor: null },
+      { nome: "Ensaio Pré-Aniversário", valor: null },
+      { nome: "Filmagem Teaser (até 1min30)", valor: null },
+      { nome: "Filmagem Standard (até 10 minutos)", valor: null }
     ],
     evento: [
-      { nome: "Fotografia do evento", valor: null },
-      { nome: "Cobertura para redes sociais (stories no dia)", valor: null },
-      { nome: "Filmagem teaser (até 1min30)", valor: null },
-      { nome: "Filmagem standard (até 10 minutos)", valor: null }
+      { nome: "Fotografia do Evento", valor: null },
+      { nome: "Cobertura para Redes Sociais (Stories no Dia)", valor: null },
+      { nome: "Filmagem Teaser (até 1min30)", valor: null },
+      { nome: "Filmagem Standard (até 10 minutos)", valor: null }
     ]
   }
 };
