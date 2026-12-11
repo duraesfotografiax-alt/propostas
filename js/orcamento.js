@@ -72,7 +72,10 @@
     app.innerHTML =
       '<header class="top"><img src="img/logo.png" alt="Durães Fotografia"><h1>Que bom ter você aqui</h1>' +
       "<p>Escolha o serviço que você procura e monte o seu pacote. Em poucos passos a gente recebe tudo no WhatsApp.</p></header>" +
-      '<main class="wrap"><div class="cards">' +
+      '<main class="wrap"><section class="quem"><div class="k">Quem somos</div>' +
+      "<p>Há 10 anos eternizamos casamentos, 15 anos, aniversários, ensaios e eventos com fotografia e filmagem, em Artur Nogueira e toda a região.</p>" +
+      '<div class="team">' + [1, 2, 3].map(function (i) { return '<img src="img/t' + i + '.jpg" alt="Equipe Durães Fotografia">'; }).join("") + "</div></section>" +
+      '<h2 class="esc">Escolha o seu serviço</h2><div class="cards">' +
       TIPOS.map(function (t) {
         return '<button class="card" type="button" data-t="' + t.id + '"><img src="' + img(t.foto) + '" alt="" loading="lazy"><span>' + esc(t.nome) + "<small>" + esc(t.sub) + "</small></span></button>";
       }).join("") + "</div></main>" +
