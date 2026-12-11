@@ -28,35 +28,39 @@ window.MONTE = {
       { nome: "Making of da noiva", valor: null },
       { nome: "Making of do noivo", valor: null },
       { nome: "Ensaio pré-wedding", valor: null },
-      { nome: "Filmagem dos melhores momentos", valor: null },
-      { nome: "Filmagem teaser", valor: null },
-      { nome: "Filmagem completa", valor: null }
+      { nome: "Filmagem teaser (até 1min30)", valor: null },
+      { nome: "Filmagem standard (até 10 minutos)", valor: null },
+      { nome: "Filmagem premium (até 30 minutos)", valor: null }
     ],
     civil: [
       { nome: "Fotografia do cartório", valor: null },
       { nome: "Ensaio após a cerimônia", valor: null },
       { nome: "Fotografia da comemoração", valor: null },
-      { nome: "Filmagem dos melhores momentos", valor: null },
-      { nome: "Filmagem teaser", valor: null }
+      { nome: "Filmagem teaser (até 1min30)", valor: null }
+    ],
+    ensaio: [
+      { nome: "Ensaio fotográfico", valor: null },
+      { nome: "Filmagem teaser (até 1min30)", valor: null }
     ],
     quinze: [
       { nome: "Fotografia da festa", valor: null },
+      { nome: "Fotografia do pré-15 (ensaio)", valor: null },
       { nome: "Making of da debutante", valor: null },
-      { nome: "Ensaio pré-15", valor: null },
-      { nome: "Filmagem dos melhores momentos", valor: null },
-      { nome: "Filmagem teaser", valor: null },
-      { nome: "Filmagem completa", valor: null }
+      { nome: "Filmagem teaser (até 1min30)", valor: null },
+      { nome: "Filmagem standard (até 10 minutos)", valor: null },
+      { nome: "Filmagem premium (até 30 minutos)", valor: null }
     ],
     infantil: [
       { nome: "Fotografia da festa", valor: null },
-      { nome: "Ensaio temático", valor: null },
-      { nome: "Filmagem dos melhores momentos", valor: null }
+      { nome: "Ensaio pré-aniversário", valor: null },
+      { nome: "Filmagem teaser (até 1min30)", valor: null },
+      { nome: "Filmagem standard (até 10 minutos)", valor: null }
     ],
     evento: [
       { nome: "Fotografia do evento", valor: null },
-      { nome: "Filmagem dos melhores momentos", valor: null },
-      { nome: "Filmagem completa", valor: null },
-      { nome: "Cobertura para redes sociais (stories no dia)", valor: null }
+      { nome: "Cobertura para redes sociais (stories no dia)", valor: null },
+      { nome: "Filmagem teaser (até 1min30)", valor: null },
+      { nome: "Filmagem standard (até 10 minutos)", valor: null }
     ]
   }
 };

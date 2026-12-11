@@ -1,0 +1,134 @@
+/* ===========================================================
+   ORÇAMENTO — link único para a mensagem de saudação.
+   O cliente escolhe o serviço, monta o pacote e envia no WhatsApp.
+   Link direto para um serviço: orcamento.html#casamento
+   (casamento, civil, ensaio, quinze, infantil, evento)
+   Os serviços de cada tipo ficam em js/pacote.js.
+   =========================================================== */
+(function () {
+  var C = window.CONFIG || {}, MO = window.MONTE || { servicos: {} };
+  var app = document.getElementById("app");
+
+  /* campo: [id, rótulo, tipo, obrigatório, placeholder] */
+  var CIDADE = ["cidade", "Cidade do evento", "cidade", true, "Ex.: Artur Nogueira"];
+  var TIPOS = [
+    { id: "casamento", nome: "Casamento", sub: "Cerimônia e festa", foto: "couple",
+      campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["data", "Data do casamento", "date", true], CIDADE] },
+    { id: "civil", nome: "Casamento civil", sub: "Cartório e comemoração", foto: "civ_a",
+      campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["data", "Data do civil", "date", true], ["cidade", "Cidade do cartório", "cidade", true, "Ex.: Artur Nogueira"]] },
+    { id: "ensaio", nome: "Ensaio fotográfico", sub: "Família, casal, gestante e mais", foto: "o_ensaio",
+      campos: [["nome", "Seu nome", "text", true], ["data", "Data desejada", "date", false], ["cidade", "Cidade do ensaio", "cidade", true, "Ex.: Holambra"]],
+      escolha: [
+        { id: "tipo", rotulo: "Tipo de ensaio", obrig: true, ops: ["Família", "Casal", "Gestante", "Individual", "Perfil profissional", "Infantil", "Pré-wedding"] },
+        { id: "local", rotulo: "Onde?", obrig: false, ops: ["Ao ar livre", "Em estúdio", "Ainda não sei"] }
+      ] },
+    { id: "quinze", nome: "Debutante 15 anos", sub: "Festa e pré-15", foto: "q_hero",
+      campos: [["debutante", "Nome da debutante", "text", true], ["nome", "Seu nome", "text", true], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Cosmópolis"]] },
+    { id: "infantil", nome: "Aniversário infantil", sub: "Festa e pré-aniversário", foto: "i_a",
+      campos: [["crianca", "Nome do aniversariante", "text", true], ["nome", "Seu nome", "text", true], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Paulínia"]] },
+    { id: "evento", nome: "Eventos", sub: "Corporativo, chá revelação e mais", foto: "e_palco",
+      campos: [["nome", "Seu nome", "text", true], ["tipoEvento", "Qual é o evento?", "text", true, "Ex.: chá revelação, confraternização"], ["data", "Data do evento", "date", true], ["cidade", "Cidade do evento", "cidade", true, "Ex.: Limeira"]] }
+  ];
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function img(k) { return "img/" + k + ".jpg"; }
+  function dataBR(v) { var p = String(v).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v; }
+  function wa(msg) { var d = String(C.WHATSAPP || "").replace(/\D/g, ""); if (d.length <= 11) d = "55" + d; return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg); }
+  var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>';
+
+  function home() {
+    document.title = "Orçamento | Durães Fotografia";
+    app.innerHTML =
+      '<header class="top"><img src="img/logo.png" alt="Durães Fotografia"><h1>Que bom ter você aqui</h1>' +
+      "<p>Escolha o serviço que você procura e monte o seu pacote. Em poucos passos a gente recebe tudo no WhatsApp.</p></header>" +
+      '<main class="wrap"><div class="cards">' +
+      TIPOS.map(function (t) {
+        return '<button class="card" type="button" data-t="' + t.id + '"><img src="' + img(t.foto) + '" alt="" loading="lazy"><span>' + esc(t.nome) + "<small>" + esc(t.sub) + "</small></span></button>";
+      }).join("") + "</div></main>" +
+      '<p class="foot">Durães Fotografia · @' + esc(C.INSTAGRAM || "duraesfotografiax") + "</p>";
+    window.scrollTo(0, 0);
+  }
+
+  function campoHtml(c) {
+    var id = c[0], tipo = c[2], ob = c[3];
+    var b = "<b>" + esc(c[1]) + (ob ? " <i>*</i>" : "") + "</b>";
+    var inp = tipo === "date" ? '<input type="date" id="f-' + id + '" data-k="' + id + '"' + (ob ? " required" : "") + ">" :
+      '<input type="text" id="f-' + id + '" data-k="' + id + '"' + (tipo === "cidade" ? ' list="cidades" autocomplete="off"' : ' autocomplete="' + (id === "nome" ? "name" : "off") + '"') +
+      (c[4] ? ' placeholder="' + esc(c[4]) + '"' : "") + (ob ? " required" : "") + ">";
+    return '<label class="f" for="f-' + id + '">' + b + inp + "</label>";
+  }
+
+  function form(t) {
+    var lista = MO.servicos[t.id] || [];
+    document.title = t.nome + " | Durães Fotografia";
+    var nomes = t.campos.filter(function (c) { return c[2] === "text"; }), resto = t.campos.filter(function (c) { return c[2] !== "text"; });
+    app.innerHTML =
+      '<header class="hd"><button class="back" type="button" id="voltar">‹ Voltar</button><img src="' + img(t.foto) + '" alt=""><div class="wrap"><p>' + esc(t.nome) + '</p><h2>Monte o seu pacote</h2></div></header>' +
+      '<main class="wrap"><form id="fm" novalidate>' +
+      '<fieldset><legend>Seus dados</legend><div class="row2">' + nomes.map(campoHtml).join("") + "</div>" +
+      '<div class="row2">' + resto.map(campoHtml).join("") + "</div></fieldset>" +
+      (t.escolha || []).map(function (e) {
+        return '<fieldset data-esc="' + e.id + '"' + (e.obrig ? ' data-ob="1"' : "") + "><legend>" + esc(e.rotulo) + (e.obrig ? ' <i style="color:var(--err);font-style:normal">*</i>' : "") + '</legend><div class="chips">' +
+          e.ops.map(function (o, i) { return '<label class="chip"><input type="radio" name="e-' + e.id + '" value="' + esc(o) + '"><span>' + esc(o) + "</span></label>"; }).join("") + "</div></fieldset>";
+      }).join("") +
+      '<fieldset><legend>O que você quer?</legend>' +
+      lista.map(function (s, i) {
+        return '<label class="opt"><input type="checkbox" value="' + i + '"' + (t.id === "ensaio" && i === 0 ? " checked" : "") + "><span>" + esc(s.nome) + "</span></label>";
+      }).join("") + "</fieldset>" +
+      '<fieldset><legend>Quer contar mais alguma coisa?</legend><label class="f" for="f-obs"><textarea id="f-obs" placeholder="Opcional: horário, quantidade de convidados, ideias..."></textarea></label></fieldset>' +
+      '<datalist id="cidades">' + (window.CIDADES_SP || []).map(function (c) { return '<option value="' + esc(c[0]) + '">'; }).join("") + "</datalist>" +
+      "</form></main>" +
+      '<div class="bar"><div class="wrap"><div class="miss" id="miss" aria-live="polite"></div><button class="send" type="button" id="enviar">' + WA_ICON + "Enviar pelo WhatsApp</button></div></div>";
+    window.scrollTo(0, 0);
+
+    var fm = document.getElementById("fm"), miss = document.getElementById("miss"), tentou = false;
+    document.getElementById("voltar").addEventListener("click", function () { history.length > 1 && location.hash ? history.back() : (location.hash = ""); });
+
+    function ler() {
+      var faltam = [], dados = {};
+      t.campos.forEach(function (c) {
+        var el = document.getElementById("f-" + c[0]), v = el.value.trim();
+        dados[c[0]] = v;
+        var ruim = c[3] && !v;
+        el.classList.toggle("bad", tentou && ruim);
+        if (ruim) faltam.push(c[1].toLowerCase());
+      });
+      (t.escolha || []).forEach(function (e) {
+        var r = fm.querySelector('input[name="e-' + e.id + '"]:checked');
+        dados[e.id] = r ? r.value : "";
+        if (e.obrig && !r) faltam.push(e.rotulo.toLowerCase());
+      });
+      var sel = Array.prototype.slice.call(fm.querySelectorAll(".opt input:checked")).map(function (i) { return lista[+i.value].nome; });
+      if (!sel.length) faltam.push("pelo menos um serviço");
+      dados.obs = document.getElementById("f-obs").value.trim();
+      return { faltam: faltam, dados: dados, sel: sel };
+    }
+    function avisar() { var r = ler(); miss.textContent = tentou && r.faltam.length ? "Falta preencher: " + r.faltam.join(", ") + "." : ""; return r; }
+    fm.addEventListener("input", avisar); fm.addEventListener("change", avisar);
+
+    document.getElementById("enviar").addEventListener("click", function () {
+      tentou = true; var r = avisar();
+      if (r.faltam.length) {
+        var prim = fm.querySelector(".bad"); if (prim) prim.focus();
+        return;
+      }
+      var d = r.dados, L = [];
+      t.campos.forEach(function (c) { if (d[c[0]]) L.push(c[1].replace(/^Seu nome$/, "Nome") + ": " + (c[2] === "date" ? dataBR(d[c[0]]) : d[c[0]])); });
+      (t.escolha || []).forEach(function (e) { if (d[e.id]) L.push(e.rotulo.replace("?", "") + ": " + d[e.id]); });
+      var msg = "Olá! Vim pelo link da Durães Fotografia e quero um orçamento de *" + t.nome + "*.\n\n" + L.join("\n") +
+        "\n\n*Meu pacote:*\n" + r.sel.map(function (s) { return "• " + s; }).join("\n") +
+        (d.obs ? "\n\nObservações: " + d.obs : "");
+      window.open(wa(msg), "_blank", "noopener");
+    });
+  }
+
+  function rota() {
+    var id = location.hash.replace("#", ""), t = TIPOS.filter(function (x) { return x.id === id; })[0];
+    t ? form(t) : home();
+  }
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-t]"); if (b) location.hash = b.getAttribute("data-t");
+  });
+  window.addEventListener("hashchange", rota);
+  rota();
+})();
