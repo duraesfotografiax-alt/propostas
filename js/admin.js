@@ -123,7 +123,7 @@
       '<p class="hint">' + (d.modo === "montar" ? "1º contato: o link mostra só o nome, a data e a escolha dos serviços. Quando o cliente enviar, edite esta proposta, mude para “Proposta completa”, ajuste os pacotes e salve: o link continua o mesmo." :
         "O link mostra a apresentação completa: vídeos, fotos, equipe, pacotes, parceria e depoimentos (sem o “Monte o seu pacote”).") + "</p></section>" +
       (d.escolha && (d.escolha.servicos || []).length ? '<section class="card" style="border-color:#2F6B45"><h2>O cliente montou o pacote</h2>' +
-        '<ul style="margin:0;padding-left:20px">' + d.escolha.servicos.map(function (x) { return "<li>" + esc(x.nome) + "</li>"; }).join("") + "</ul>" +
+        (d.pedidoInfo ? '<p class="hint" style="margin-top:0">' + esc(d.pedidoInfo) + "</p>" : "") + '<ul style="margin:0;padding-left:20px">' + d.escolha.servicos.map(function (x) { return "<li>" + esc(x.nome) + "</li>"; }).join("") + "</ul>" +
         '<p class="hint">' + (d.escolha.cidade ? "Cidade: " + esc(d.escolha.cidade) + (d.escolha.km >= 5 ? " (aprox. " + d.escolha.km + " km)" : "") + " · " : "") + "Enviado em " + esc(dataBR(d.escolha.quando)) + "</p>" +
         (d.escolhaAplicada === d.escolha.quando ? '<p class="hint">Já está no pacote “Seu pacote” abaixo. Ajuste o valor e o que está incluso e salve.</p>' : "") +
         '<button class="btn small" type="button" data-act="usarescolha">' + (d.escolhaAplicada === d.escolha.quando ? "Refazer o pacote com a escolha dele" : "Criar o pacote com a escolha dele") + "</button></section>" : "") +
@@ -198,7 +198,7 @@
           var d = x.dados, mod = (M[d.modelo] || {}).nome || d.modelo, v = x.visualizacoes || 0;
           return '<div class="item"><div class="t"><b>' + esc(d.cliente || "Sem nome") + '</b><span class="badge' + (v ? " seen" : "") + '">' +
             (v ? "Aberta " + v + (v > 1 ? " vezes" : " vez") : "Ainda não aberta") + "</span></div>" +
-            '<div class="m">' + esc(mod) + (d.escolha && d.escolhaAplicada !== d.escolha.quando ? ' · <b style="color:#2F6B45">Cliente já montou o pacote ✓</b>' : d.modo === "montar" ? " · <b>Monte o pacote</b>" : "") + (d.data ? " · " + esc(d.data) : "") + " · criada em " + esc(dataBR(x.criado_em)) +
+            '<div class="m">' + (d.origem === "site" ? '<b style="color:#9A6B1F">Pedido pelo link de orçamento</b> · ' : "") + esc(mod) + (d.escolha && d.escolhaAplicada !== d.escolha.quando ? ' · <b style="color:#2F6B45">Cliente já montou o pacote ✓</b>' : d.modo === "montar" ? " · <b>Monte o pacote</b>" : "") + (d.data ? " · " + esc(d.data) : "") + " · criada em " + esc(dataBR(x.criado_em)) +
             (x.ultima_visualizacao ? "<br>Última visita do cliente: " + esc(dataBR(x.ultima_visualizacao)) : "") + "</div>" +
             '<div class="actions"><button class="btn small dark" data-l="cp" data-id="' + x.id + '">Copiar link</button>' +
             '<a class="btn small" target="_blank" rel="noopener" href="' + esc(linkDe(x.slug)) + '">Ver</a>' +

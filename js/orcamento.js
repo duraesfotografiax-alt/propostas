@@ -13,21 +13,21 @@
   var CIDADE = ["cidade", "Cidade do evento", "cidade", true, "Ex.: Artur Nogueira"];
   var TIPOS = [
     { id: "casamento", nome: "Casamento", sub: "Cerimônia e festa", foto: "couple",
-      campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["data", "Data do casamento", "date", true], CIDADE] },
+      campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data do casamento", "date", true], CIDADE] },
     { id: "civil", nome: "Casamento civil", sub: "Cartório e comemoração", foto: "civ_a",
-      campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["data", "Data do civil", "date", true], ["cidade", "Cidade do cartório", "cidade", true, "Ex.: Artur Nogueira"]] },
+      campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data do civil", "date", true], ["cidade", "Cidade do cartório", "cidade", true, "Ex.: Artur Nogueira"]] },
     { id: "ensaio", nome: "Ensaio fotográfico", sub: "Família, casal, gestante e mais", foto: "o_ensaio",
-      campos: [["nome", "Seu nome", "text", true], ["data", "Data desejada", "date", false], ["cidade", "Cidade do ensaio", "cidade", true, "Ex.: Holambra"]],
+      campos: [["nome", "Seu nome", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data desejada", "date", false], ["cidade", "Cidade do ensaio", "cidade", true, "Ex.: Holambra"]],
       escolha: [
         { id: "tipo", rotulo: "Tipo de ensaio", obrig: true, ops: ["Família", "Casal", "Gestante", "Individual", "Perfil profissional", "Infantil", "Pré-wedding"] },
         { id: "local", rotulo: "Onde?", obrig: false, ops: ["Ao ar livre", "Em estúdio", "Ainda não sei"] }
       ] },
     { id: "quinze", nome: "Debutante 15 anos", sub: "Festa e pré-15", foto: "q_hero",
-      campos: [["debutante", "Nome da debutante", "text", true], ["nome", "Seu nome", "text", true], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Cosmópolis"]] },
+      campos: [["debutante", "Nome da debutante", "text", true], ["nome", "Seu nome", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Cosmópolis"]] },
     { id: "infantil", nome: "Aniversário infantil", sub: "Festa e pré-aniversário", foto: "i_a",
-      campos: [["crianca", "Nome do aniversariante", "text", true], ["nome", "Seu nome", "text", true], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Paulínia"]] },
+      campos: [["crianca", "Nome do aniversariante", "text", true], ["nome", "Seu nome", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Paulínia"]] },
     { id: "evento", nome: "Eventos", sub: "Corporativo, chá revelação e mais", foto: "e_palco",
-      campos: [["nome", "Seu nome", "text", true], ["tipoEvento", "Qual é o evento?", "text", true, "Ex.: chá revelação, confraternização"], ["data", "Data do evento", "date", true], ["cidade", "Cidade do evento", "cidade", true, "Ex.: Limeira"]] }
+      campos: [["nome", "Seu nome", "text", true], ["tipoEvento", "Qual é o evento?", "text", true, "Ex.: chá revelação, confraternização"], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data do evento", "date", true], ["cidade", "Cidade do evento", "cidade", true, "Ex.: Limeira"]] }
   ];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -35,6 +35,37 @@
   function dataBR(v) { var p = String(v).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v; }
   function wa(msg) { var d = String(C.WHATSAPP || "").replace(/\D/g, ""); if (d.length <= 11) d = "55" + d; return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg); }
   var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>';
+
+
+  function slugify(s) {
+    var base = String(s || "pedido").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, "e").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "pedido";
+    var a = "abcdefghjkmnpqrstuvwxyz23456789", r = "", b = new Uint8Array(6); crypto.getRandomValues(b);
+    for (var i = 0; i < 6; i++) r += a[b[i] % a.length];
+    return base + "-" + r;
+  }
+  /* grava o pedido no painel (Propostas salvas) — não trava o envio se falhar */
+  function salvar(t, d, sel) {
+    try {
+      if (!window.supabase || !C.SUPABASE_URL) return Promise.resolve();
+      var M = window.MODELOS || {}, T = M[t.id] || {};
+      var cliente = d.noiva ? d.noiva + " e " + d.noivo : d.debutante || d.crianca || d.nome || "Cliente";
+      var extra = [];
+      if (d.tipo) extra.push("Tipo de ensaio: " + d.tipo);
+      if (d.local) extra.push("Onde: " + d.local);
+      if (d.tipoEvento) extra.push("Evento: " + d.tipoEvento);
+      if ((d.debutante || d.crianca) && d.nome) extra.push("Responsável: " + d.nome);
+      if (d.obs) extra.push("Obs.: " + d.obs);
+      var dados = {
+        modelo: t.id, cliente: cliente, clienteWhats: d.whats, data: d.data ? dataBR(d.data) : "", local: d.cidade || "",
+        validade: "", nota: T.nota || "", pacotes: JSON.parse(JSON.stringify(T.pacotes || [])), parceira: {}, parceria: true,
+        montar: true, mostrarPacotes: true, modo: "montar", origem: "site", pedidoInfo: extra.join(" · "),
+        escolha: { quando: new Date().toISOString(), cidade: d.cidade || "", servicos: sel.map(function (n) { return { nome: n, valor: null }; }), obs: d.obs || "" }
+      };
+      var sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
+      var p = sb.rpc("criar_pedido", { p_slug: slugify(cliente), p_dados: dados });
+      return Promise.race([p, new Promise(function (ok) { setTimeout(ok, 3000); })]);
+    } catch (e) { return Promise.resolve(); }
+  }
 
   function home() {
     document.title = "Orçamento | Durães Fotografia";
@@ -52,7 +83,7 @@
   function campoHtml(c) {
     var id = c[0], tipo = c[2], ob = c[3];
     var b = "<b>" + esc(c[1]) + (ob ? " <i>*</i>" : "") + "</b>";
-    var inp = tipo === "date" ? '<input type="date" id="f-' + id + '" data-k="' + id + '"' + (ob ? " required" : "") + ">" :
+    var inp = tipo === "tel" ? '<input type="tel" inputmode="tel" autocomplete="tel" id="f-' + id + '" data-k="' + id + '"' + (c[4] ? ' placeholder="' + esc(c[4]) + '"' : "") + (ob ? " required" : "") + ">" : tipo === "date" ? '<input type="date" id="f-' + id + '" data-k="' + id + '"' + (ob ? " required" : "") + ">" :
       '<input type="text" id="f-' + id + '" data-k="' + id + '"' + (tipo === "cidade" ? ' list="cidades" autocomplete="off"' : ' autocomplete="' + (id === "nome" ? "name" : "off") + '"') +
       (c[4] ? ' placeholder="' + esc(c[4]) + '"' : "") + (ob ? " required" : "") + ">";
     return '<label class="f" for="f-' + id + '">' + b + inp + "</label>";
@@ -61,7 +92,7 @@
   function form(t) {
     var lista = MO.servicos[t.id] || [];
     document.title = t.nome + " | Durães Fotografia";
-    var nomes = t.campos.filter(function (c) { return c[2] === "text"; }), resto = t.campos.filter(function (c) { return c[2] !== "text"; });
+    var nomes = t.campos.filter(function (c) { return c[2] === "text" || c[2] === "tel"; }), resto = t.campos.filter(function (c) { return c[2] !== "text" && c[2] !== "tel"; });
     app.innerHTML =
       '<header class="hd"><button class="back" type="button" id="voltar">‹ Voltar</button><img src="' + img(t.foto) + '" alt=""><div class="wrap"><p>' + esc(t.nome) + '</p><h2>Monte o seu pacote</h2></div></header>' +
       '<main class="wrap"><form id="fm" novalidate>' +
@@ -89,7 +120,7 @@
       t.campos.forEach(function (c) {
         var el = document.getElementById("f-" + c[0]), v = el.value.trim();
         dados[c[0]] = v;
-        var ruim = c[3] && !v;
+        var ruim = c[3] && (!v || (c[2] === "tel" && v.replace(/\D/g, "").length < 10));
         el.classList.toggle("bad", tentou && ruim);
         if (ruim) faltam.push(c[1].toLowerCase());
       });
@@ -113,12 +144,14 @@
         return;
       }
       var d = r.dados, L = [];
-      t.campos.forEach(function (c) { if (d[c[0]]) L.push(c[1].replace(/^Seu nome$/, "Nome") + ": " + (c[2] === "date" ? dataBR(d[c[0]]) : d[c[0]])); });
+      t.campos.forEach(function (c) { if (d[c[0]] && c[0] !== "whats") L.push(c[1].replace(/^Seu nome$/, "Nome") + ": " + (c[2] === "date" ? dataBR(d[c[0]]) : d[c[0]])); });
       (t.escolha || []).forEach(function (e) { if (d[e.id]) L.push(e.rotulo.replace("?", "") + ": " + d[e.id]); });
       var msg = "Olá! Vim pelo link da Durães Fotografia e quero um orçamento de *" + t.nome + "*.\n\n" + L.join("\n") +
         "\n\n*Meu pacote:*\n" + r.sel.map(function (s) { return "• " + s; }).join("\n") +
         (d.obs ? "\n\nObservações: " + d.obs : "");
-      window.open(wa(msg), "_blank", "noopener");
+      var btn = this; btn.disabled = true; btn.lastChild.textContent = "Enviando...";
+      var ir = function () { location.href = wa(msg); setTimeout(function () { btn.disabled = false; btn.lastChild.textContent = "Enviar pelo WhatsApp"; }, 1500); };
+      salvar(t, d, r.sel).then(ir, ir);
     });
   }
 
