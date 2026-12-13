@@ -12,7 +12,7 @@ window.CONFIG = {
 
   INSTAGRAM: "duraesfotografiax",
   YOUTUBE: "https://www.youtube.com/@DuraesFotografia",
-  TIKTOK: "",   // usuário do TikTok sem @ (vazio = ícone some)
+  TIKTOK: "duraes.fotografiax",   // usuário do TikTok sem @ (vazio = ícone some)
   FACEBOOK: "duraesfotografiax",
   PORTFOLIO: "https://duraesfotografias.my.canva.site/",
 
