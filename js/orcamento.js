@@ -12,21 +12,21 @@
   /* campo: [id, rótulo, tipo, obrigatório, placeholder] */
   var CIDADE = ["cidade", "Cidade do evento", "cidade", true, "Ex.: Artur Nogueira"];
   var TIPOS = [
-    { id: "casamento", nome: "Casamento", sub: "Cerimônia e festa", foto: "couple",
+    { id: "casamento", nome: "Casamento", sub: "Cerimônia e Festa", foto: "couple",
       campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data do casamento", "date", true], CIDADE] },
-    { id: "civil", nome: "Casamento civil", sub: "Cartório e comemoração", foto: "civ_a",
+    { id: "civil", nome: "Casamento Civil", sub: "Cartório e Comemoração", foto: "civ_a",
       campos: [["noiva", "Nome da noiva", "text", true], ["noivo", "Nome do noivo", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data do civil", "date", true], ["cidade", "Cidade do cartório", "cidade", true, "Ex.: Artur Nogueira"]] },
-    { id: "ensaio", nome: "Ensaio fotográfico", sub: "Família, casal, gestante e mais", foto: "o_ensaio",
+    { id: "ensaio", nome: "Ensaio Fotográfico", sub: "Família, Casal, Gestante e Mais", foto: "o_ensaio",
       campos: [["nome", "Seu nome", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data desejada", "date", false], ["cidade", "Cidade do ensaio", "cidade", true, "Ex.: Holambra"]],
       escolha: [
         { id: "tipo", rotulo: "Tipo de ensaio", obrig: true, ops: ["Família", "Casal", "Gestante", "Individual", "Perfil profissional", "Infantil", "Pré-wedding"] },
         { id: "local", rotulo: "Onde?", obrig: false, ops: ["Ao ar livre", "Em estúdio", "Ainda não sei"] }
       ] },
-    { id: "quinze", nome: "Debutante 15 anos", sub: "Festa e pré-15", foto: "q_hero",
+    { id: "quinze", nome: "Debutante 15 Anos", sub: "Festa e Pré-15", foto: "q_hero",
       campos: [["debutante", "Nome da debutante", "text", true], ["nome", "Seu nome", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Cosmópolis"]] },
-    { id: "infantil", nome: "Aniversário infantil", sub: "Festa e pré-aniversário", foto: "i_a",
+    { id: "infantil", nome: "Aniversário Infantil", sub: "Festa e Pré-Aniversário", foto: "i_a",
       campos: [["crianca", "Nome do aniversariante", "text", true], ["nome", "Seu nome", "text", true], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data da festa", "date", true], ["cidade", "Cidade da festa", "cidade", true, "Ex.: Paulínia"]] },
-    { id: "evento", nome: "Eventos", sub: "Corporativo, chá revelação e mais", foto: "e_palco",
+    { id: "evento", nome: "Eventos", sub: "Corporativo, Chá Revelação e Mais", foto: "e_palco",
       campos: [["nome", "Seu nome", "text", true], ["tipoEvento", "Qual é o evento?", "text", true, "Ex.: chá revelação, confraternização"], ["whats", "Seu WhatsApp", "tel", true, "(19) 99999-9999"], ["data", "Data do evento", "date", true], ["cidade", "Cidade do evento", "cidade", true, "Ex.: Limeira"]] }
   ];
 
@@ -67,6 +67,19 @@
     } catch (e) { return Promise.resolve(); }
   }
 
+
+  var REDES = [
+    ["Instagram", "https://www.instagram.com/duraesfotografiax", "@duraesfotografiax", '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2C19.1 1.6 17.6 1.2 16 1.1 14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7 2.6 3.9 2.2 5.4 2.1 7 2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.7 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.7 1.2-1.2 1.6-2.6 1.7-4.2.1-1.6.1-8.4 0-10zm-2.1 12a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4A3.2 3.2 0 0 1 4.8 19c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.6 5.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/>'],
+    ["Facebook", "https://www.facebook.com/duraesfotografiax", "/duraesfotografiax", '<path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"/>'],
+    ["TikTok", C.TIKTOK ? "https://www.tiktok.com/@" + C.TIKTOK : "", C.TIKTOK ? "@" + C.TIKTOK : "", '<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/>'],
+    ["YouTube", "https://www.youtube.com/@DuraesFotografia", "@DuraesFotografia", '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.8 15.2V8.8l5.7 3.2-5.7 3.2z"/>']
+  ];
+  function redesHtml() {
+    return '<div class="redes">' + REDES.filter(function (r) { return r[1]; }).map(function (r) {
+      return '<a href="' + r[1] + '" target="_blank" rel="noopener" aria-label="' + r[0] + '"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + r[3] + "</svg></i>" + esc(r[0]) + "</a>";
+    }).join("") + '</div><p class="arroba">@duraesfotografiax</p>';
+  }
+
   function home() {
     document.title = "Orçamento | Durães Fotografia";
     app.innerHTML =
@@ -74,7 +87,7 @@
       "<p>Escolha o serviço que você procura e monte o seu pacote. Em poucos passos a gente recebe tudo no WhatsApp.</p></header>" +
       '<main class="wrap"><section class="quem"><div class="k">Quem somos</div>' +
       "<p>Há 10 anos eternizamos casamentos, 15 anos, aniversários, ensaios e eventos com fotografia e filmagem, em Artur Nogueira e toda a região.</p>" +
-      '<div class="team">' + [1, 2, 3].map(function (i) { return '<img src="img/t' + i + '.jpg" alt="Equipe Durães Fotografia">'; }).join("") + "</div></section>" +
+      '<div class="team">' + [1, 2, 3].map(function (i) { return '<img src="img/t' + i + '.jpg" alt="Equipe Durães Fotografia">'; }).join("") + "</div>" + redesHtml() + "</section>" +
       '<h2 class="esc">Escolha o seu serviço</h2><div class="cards">' +
       TIPOS.map(function (t) {
         return '<button class="card" type="button" data-t="' + t.id + '"><img src="' + img(t.foto) + '" alt="" loading="lazy"><span>' + esc(t.nome) + "<small>" + esc(t.sub) + "</small></span></button>";
